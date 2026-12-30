@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
+from valkey_client import valkey_client
 
 from database import get_db
 from models import Train, Seat
@@ -113,6 +114,28 @@ def get_seats(
             detail="Train not found"
         )
 
-    return db.query(Seat).filter(
+    seats = db.query(Seat).filter(
         Seat.train_id == train_id
     ).order_by(Seat.id).all()
+
+    result = []
+
+    for seat in seats:
+
+        status = seat.status
+
+        if status == "AVAILABLE":
+            if valkey_client.exists(
+                f"seat_hold:{seat.id}"
+            ):
+                status = "HELD"
+
+        result.append({
+            "id": seat.id,
+            "train_id": seat.train_id,
+            "seat_number": seat.seat_number,
+            "status": status,
+            "fare": train.fare
+        })
+
+    return result

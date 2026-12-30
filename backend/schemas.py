@@ -8,11 +8,18 @@ class TrainCreate(BaseModel):
     source: str = Field(min_length=1, max_length=100)
     destination: str = Field(min_length=1, max_length=100)
     journey_date: date
+    fare: int = Field(default=500, gt=0)
 
 
 class SeatCreate(BaseModel):
     total_seats: int = Field(ge=1, le=1000)
 class BookingCreate(BaseModel):
+    seat_id: int = Field(gt=0)
+    passenger_name: str = Field(
+        min_length=1,
+        max_length=100
+    )
+class ReservationCreate(BaseModel):
     seat_id: int = Field(gt=0)
     passenger_name: str = Field(
         min_length=1,

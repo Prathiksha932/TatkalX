@@ -15,6 +15,7 @@ class Train(Base):
     source = Column(String(100), nullable=False)
     destination = Column(String(100), nullable=False)
     journey_date = Column(Date, nullable=False)
+    fare = Column(Integer, nullable=False, default=500)
 
     __table_args__ = (
         UniqueConstraint("train_number", "journey_date"),
