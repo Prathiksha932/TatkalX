@@ -1,0 +1,20 @@
+from pydantic import BaseModel, Field
+from datetime import date
+
+
+class TrainCreate(BaseModel):
+    train_number: str = Field(min_length=1, max_length=20)
+    train_name: str = Field(min_length=1, max_length=100)
+    source: str = Field(min_length=1, max_length=100)
+    destination: str = Field(min_length=1, max_length=100)
+    journey_date: date
+
+
+class SeatCreate(BaseModel):
+    total_seats: int = Field(ge=1, le=1000)
+class BookingCreate(BaseModel):
+    seat_id: int = Field(gt=0)
+    passenger_name: str = Field(
+        min_length=1,
+        max_length=100
+    )
