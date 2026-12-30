@@ -2,7 +2,9 @@ from fastapi import FastAPI
 from sqlalchemy import text
 from database import engine
 from valkey_client import valkey_client
-
+from database import Base
+import models
+Base.metadata.create_all(bind=engine)
 app = FastAPI(
     title="TatkalX",
     description="High-Concurrency Railway Ticket Booking System",
