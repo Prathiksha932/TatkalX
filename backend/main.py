@@ -1,0 +1,42 @@
+from fastapi import FastAPI
+from sqlalchemy import text
+from database import engine
+from valkey_client import valkey_client
+
+app = FastAPI(
+    title="TatkalX",
+    description="High-Concurrency Railway Ticket Booking System",
+    version="1.0.0"
+)
+
+
+@app.get("/")
+def home():
+    return {
+        "message": "Welcome to TatkalX"
+    }
+
+
+@app.get("/health")
+def health_check():
+
+    try:
+        with engine.connect() as connection:
+            connection.execute(text("SELECT 1"))
+
+        postgres_status = "Connected"
+
+    except Exception as e:
+        postgres_status = str(e)
+
+    try:
+        valkey_client.ping()
+        valkey_status = "Connected"
+
+    except Exception as e:
+        valkey_status = str(e)
+
+    return {
+        "PostgreSQL": postgres_status,
+        "Valkey": valkey_status
+    }
