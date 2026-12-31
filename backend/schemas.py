@@ -12,6 +12,7 @@ class TrainCreate(BaseModel):
     destination: str = Field(min_length=1, max_length=100)
     journey_date: date
     fare: int = Field(default=500, gt=0)
+    is_superfast: bool = False
 
 
 class SeatCreate(BaseModel):
@@ -87,3 +88,25 @@ class CoachCreate(BaseModel):
         ge=1,
         le=150
     )
+class FareRequest(BaseModel):
+
+    train_id: int = Field(gt=0)
+
+    source_code: str = Field(
+        min_length=2,
+        max_length=10
+    )
+
+    destination_code: str = Field(
+        min_length=2,
+        max_length=10
+    )
+
+    travel_class: Literal[
+        "1A", "2A", "3A", "3E",
+        "SL", "CC", "2S"
+    ]
+
+    quota: Literal[
+        "GENERAL", "TATKAL"
+    ] = "GENERAL"

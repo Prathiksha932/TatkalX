@@ -11,6 +11,7 @@ from payment_routes import router as payment_router
 from station_routes import router as station_router
 from route_routes import router as route_router
 from coach_routes import router as coach_router
+from fare_routes import router as fare_router
 
 #Base.metadata.create_all(bind=engine)
 app = FastAPI(
@@ -26,6 +27,7 @@ app.include_router(payment_router)
 app.include_router(station_router)
 app.include_router(route_router)
 app.include_router(coach_router)
+app.include_router(fare_router)
 @app.get("/")
 def home():
     return {

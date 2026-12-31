@@ -1,6 +1,6 @@
 from sqlalchemy import (
     Column, Integer, String, Date,
-    DateTime, ForeignKey, UniqueConstraint, Time, CheckConstraint
+    DateTime, ForeignKey, UniqueConstraint, Time, CheckConstraint, Boolean
 )
 from sqlalchemy.sql import func
 from database import Base
@@ -16,6 +16,12 @@ class Train(Base):
     destination = Column(String(100), nullable=False)
     journey_date = Column(Date, nullable=False)
     fare = Column(Integer, nullable=False, default=500)
+    is_superfast = Column(
+        Boolean,
+        nullable=False,
+        default=False,
+        server_default="false"
+    )
 
     __table_args__ = (
         UniqueConstraint("train_number", "journey_date"),
