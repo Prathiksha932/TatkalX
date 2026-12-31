@@ -7,6 +7,7 @@ import models
 from train_routes import router as train_router
 from booking_routes import router as booking_router
 from reservation_routes import router as reservation_router
+from payment_routes import router as payment_router
 
 Base.metadata.create_all(bind=engine)
 app = FastAPI(
@@ -18,6 +19,7 @@ app = FastAPI(
 app.include_router(train_router)
 app.include_router(booking_router)
 app.include_router(reservation_router)
+app.include_router(payment_router)
 @app.get("/")
 def home():
     return {

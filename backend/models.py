@@ -66,3 +66,44 @@ class Booking(Base):
         DateTime(timezone=True),
         server_default=func.now()
     )
+
+class Payment(Base):
+    __tablename__ = "payments"
+
+    id = Column(Integer, primary_key=True, index=True)
+
+    order_id = Column(
+        String(50), unique=True, nullable=False
+    )
+
+    reservation_id = Column(
+        String(50), unique=True, nullable=False
+    )
+
+    seat_id = Column(
+        Integer, ForeignKey("seats.id"), nullable=False
+    )
+
+    passenger_name = Column(String(100), nullable=False)
+
+    amount = Column(Integer, nullable=False)
+
+    payment_method = Column(String(20), nullable=True)
+
+    transaction_id = Column(
+        String(50), unique=True, nullable=True
+    )
+
+    payment_status = Column(
+        String(20), default="PENDING", nullable=False
+    )
+
+    booking_id = Column(
+        Integer, ForeignKey("bookings.id"),
+        unique=True, nullable=True
+    )
+
+    created_at = Column(
+        DateTime(timezone=True),
+        server_default=func.now()
+    )

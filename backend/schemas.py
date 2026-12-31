@@ -1,6 +1,6 @@
 from pydantic import BaseModel, Field
 from datetime import date
-
+from typing import Literal
 
 class TrainCreate(BaseModel):
     train_number: str = Field(min_length=1, max_length=20)
@@ -25,3 +25,20 @@ class ReservationCreate(BaseModel):
         min_length=1,
         max_length=100
     )
+class PaymentOrderCreate(BaseModel):
+    seat_id: int = Field(gt=0)
+    reservation_id: str
+
+
+class PaymentProcess(BaseModel):
+    order_id: str
+    reservation_id: str
+
+    payment_method: Literal[
+        "UPI",
+        "DEBIT_CARD",
+        "CREDIT_CARD",
+        "NET_BANKING"
+    ]
+
+    simulate_success: bool = True
