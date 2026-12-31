@@ -40,6 +40,26 @@ class Seat(Base):
         default="AVAILABLE",
         nullable=False
     )
+    coach_id = Column(
+        Integer,
+        ForeignKey("coaches.id"),
+        nullable=True
+    )
+
+    berth_type = Column(
+        String(20),
+        nullable=True
+    )
+
+    compartment_number = Column(
+        String(10),
+        nullable=True
+    )
+
+    compartment_type = Column(
+        String(10),
+        nullable=True
+    )
 
     __table_args__ = (
         UniqueConstraint("train_id", "seat_number"),
@@ -161,4 +181,35 @@ class TrainRoute(Base):
         CheckConstraint("distance_km >= 0"),
         CheckConstraint("stop_number >= 1"),
         CheckConstraint("day_number >= 1"),
+    )
+class Coach(Base):
+    __tablename__ = "coaches"
+
+    id = Column(Integer, primary_key=True)
+
+    train_id = Column(
+        Integer,
+        ForeignKey("trains.id"),
+        nullable=False
+    )
+
+    coach_number = Column(
+        String(10), nullable=False
+    )
+
+    travel_class = Column(
+        String(5), nullable=False
+    )
+
+    capacity = Column(
+        Integer, nullable=False
+    )
+
+    __table_args__ = (
+        UniqueConstraint("train_id", "coach_number"),
+        CheckConstraint("capacity > 0"),
+        CheckConstraint(
+            "travel_class IN "
+            "('1A', '2A', '3A', '3E', 'SL', 'CC', '2S')"
+        ),
     )

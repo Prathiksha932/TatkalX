@@ -3,6 +3,7 @@ from datetime import date
 from typing import Literal
 from datetime import time
 from typing import Optional
+from typing import Literal, Optional
 
 class TrainCreate(BaseModel):
     train_number: str = Field(min_length=1, max_length=20)
@@ -68,4 +69,21 @@ class RouteStopCreate(BaseModel):
 class TrainRouteCreate(BaseModel):
     stops: list[RouteStopCreate] = Field(
         min_length=2
+    )
+class CoachCreate(BaseModel):
+
+    coach_number: str = Field(
+        min_length=2,
+        max_length=6
+    )
+
+    travel_class: Literal[
+        "1A", "2A", "3A", "3E",
+        "SL", "CC", "2S"
+    ]
+
+    capacity: Optional[int] = Field(
+        default=None,
+        ge=1,
+        le=150
     )
