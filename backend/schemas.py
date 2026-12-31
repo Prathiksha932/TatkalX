@@ -24,11 +24,32 @@ class BookingCreate(BaseModel):
         max_length=100
     )
 class ReservationCreate(BaseModel):
+
     seat_id: int = Field(gt=0)
+
     passenger_name: str = Field(
         min_length=1,
         max_length=100
     )
+
+    source_code: str = Field(
+        min_length=2,
+        max_length=10
+    )
+
+    destination_code: str = Field(
+        min_length=2,
+        max_length=10
+    )
+
+    travel_class: Literal[
+        "1A", "2A", "3A", "3E",
+        "SL", "CC", "2S"
+    ]
+
+    quota: Literal[
+        "GENERAL", "TATKAL"
+    ] = "GENERAL"
 class PaymentOrderCreate(BaseModel):
     seat_id: int = Field(gt=0)
     reservation_id: str

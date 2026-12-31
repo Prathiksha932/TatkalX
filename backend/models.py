@@ -1,6 +1,6 @@
 from sqlalchemy import (
     Column, Integer, String, Date,
-    DateTime, ForeignKey, UniqueConstraint, Time, CheckConstraint, Boolean
+    DateTime, ForeignKey, UniqueConstraint, Time, CheckConstraint, Boolean, JSON
 )
 from sqlalchemy.sql import func
 from database import Base
@@ -87,6 +87,7 @@ class Booking(Base):
     passenger_name = Column(String(100), nullable=False)
 
     pnr = Column(String(20), unique=True, nullable=False)
+    journey_details = Column(JSON, nullable=True)
 
     booking_time = Column(
         DateTime(timezone=True),
@@ -97,6 +98,7 @@ class Payment(Base):
     __tablename__ = "payments"
 
     id = Column(Integer, primary_key=True, index=True)
+    journey_details = Column(JSON, nullable=True)
 
     order_id = Column(
         String(50), unique=True, nullable=False
