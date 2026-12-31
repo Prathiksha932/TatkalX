@@ -1,6 +1,6 @@
 from sqlalchemy import (
     Column, Integer, String, Date,
-    DateTime, ForeignKey, UniqueConstraint
+    DateTime, ForeignKey, UniqueConstraint, Time, CheckConstraint
 )
 from sqlalchemy.sql import func
 from database import Base
@@ -106,4 +106,59 @@ class Payment(Base):
     created_at = Column(
         DateTime(timezone=True),
         server_default=func.now()
+    )
+class Station(Base):
+    __tablename__ = "stations"
+
+    id = Column(Integer, primary_key=True)
+
+    station_code = Column(
+        String(10), unique=True,
+        nullable=False, index=True
+    )
+
+    station_name = Column(
+        String(100), nullable=False
+    )
+
+    city = Column(String(100), nullable=False)
+
+    state = Column(String(100), nullable=False)
+
+
+class TrainRoute(Base):
+    __tablename__ = "train_routes"
+
+    id = Column(Integer, primary_key=True)
+
+    train_id = Column(
+        Integer,
+        ForeignKey("trains.id"),
+        nullable=False
+    )
+
+    station_id = Column(
+        Integer,
+        ForeignKey("stations.id"),
+        nullable=False
+    )
+
+    stop_number = Column(Integer, nullable=False)
+
+    distance_km = Column(Integer, nullable=False)
+
+    arrival_time = Column(Time, nullable=True)
+
+    departure_time = Column(Time, nullable=True)
+
+    day_number = Column(
+        Integer, nullable=False, default=1
+    )
+
+    __table_args__ = (
+        UniqueConstraint("train_id", "stop_number"),
+        UniqueConstraint("train_id", "station_id"),
+        CheckConstraint("distance_km >= 0"),
+        CheckConstraint("stop_number >= 1"),
+        CheckConstraint("day_number >= 1"),
     )

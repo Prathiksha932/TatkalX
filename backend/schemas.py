@@ -1,6 +1,8 @@
 from pydantic import BaseModel, Field
 from datetime import date
 from typing import Literal
+from datetime import time
+from typing import Optional
 
 class TrainCreate(BaseModel):
     train_number: str = Field(min_length=1, max_length=20)
@@ -42,3 +44,28 @@ class PaymentProcess(BaseModel):
     ]
 
     simulate_success: bool = True
+
+class StationCreate(BaseModel):
+    station_code: str = Field(
+        min_length=2, max_length=10
+    )
+    station_name: str = Field(
+        min_length=1, max_length=100
+    )
+    city: str
+    state: str
+
+
+class RouteStopCreate(BaseModel):
+    station_id: int = Field(gt=0)
+    stop_number: int = Field(ge=1)
+    distance_km: int = Field(ge=0)
+    arrival_time: Optional[time] = None
+    departure_time: Optional[time] = None
+    day_number: int = Field(default=1, ge=1)
+
+
+class TrainRouteCreate(BaseModel):
+    stops: list[RouteStopCreate] = Field(
+        min_length=2
+    )

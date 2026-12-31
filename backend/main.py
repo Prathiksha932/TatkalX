@@ -8,8 +8,11 @@ from train_routes import router as train_router
 from booking_routes import router as booking_router
 from reservation_routes import router as reservation_router
 from payment_routes import router as payment_router
+from station_routes import router as station_router
+from route_routes import router as route_router
 
-Base.metadata.create_all(bind=engine)
+
+#Base.metadata.create_all(bind=engine)
 app = FastAPI(
     title="TatkalX",
     description="High-Concurrency Railway Ticket Booking System",
@@ -20,6 +23,8 @@ app.include_router(train_router)
 app.include_router(booking_router)
 app.include_router(reservation_router)
 app.include_router(payment_router)
+app.include_router(station_router)
+app.include_router(route_router)
 @app.get("/")
 def home():
     return {
