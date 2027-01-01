@@ -92,6 +92,11 @@ def create_payment_order(
             409,
             "Invalid reservation pricing. Reserve again."
         )
+    if reservation["journey_details"].get("quota") != "TATKAL":
+        raise HTTPException(
+            status_code=400,
+            detail="Only Tatkal payments are supported"
+    )
 
     # Prevent duplicate payment orders
     existing = db.query(Payment).filter(
@@ -233,6 +238,11 @@ def process_payment(
             409,
             "Reservation pricing mismatch"
         )
+    if payment.journey_details.get("quota") != "TATKAL":
+        raise HTTPException(
+            status_code=400,
+            detail="Only Tatkal payments are supported"
+    )
 
     payment.payment_method = data.payment_method
 

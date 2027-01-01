@@ -8,21 +8,20 @@ from fare_service import get_journey_fare
 
 router = APIRouter(
     prefix="/fares",
-    tags=["Fare Management"]
+    tags=["Fare Calculation"]
 )
 
 
 @router.post("/calculate")
-def get_fare(
-    data: FareRequest,
+def calculate_ticket_fare(
+    request: FareRequest,
     db: Session = Depends(get_db)
 ):
-
     return get_journey_fare(
         db=db,
-        train_id=data.train_id,
-        source_code=data.source_code,
-        destination_code=data.destination_code,
-        travel_class=data.travel_class,
-        quota=data.quota
+        train_id=request.train_id,
+        source_code=request.source_code,
+        destination_code=request.destination_code,
+        travel_class=request.travel_class,
+        quota="TATKAL"
     )

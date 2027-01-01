@@ -21,17 +21,16 @@ router = APIRouter(
 
 @router.get("/classes")
 def get_travel_classes():
-
     return [
         {
-            "travel_class": code,
+            "travel_class": travel_class,
             "name": config["name"],
             "default_capacity": config["capacity"],
             "tatkal_allowed": config["tatkal_allowed"]
         }
-        for code, config in COACH_CONFIG.items()
+        for travel_class, config in COACH_CONFIG.items()
+        if config["tatkal_allowed"]
     ]
-
 
 @router.post("/{train_id}", status_code=201)
 def create_coach(

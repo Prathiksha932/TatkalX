@@ -43,9 +43,10 @@ class ReservationCreate(BaseModel):
     )
 
     travel_class: Literal[
-        "1A", "2A", "3A", "3E",
-        "SL", "CC", "2S"
+        "2A", "3A", "3E", "SL", "CC", "2S"
     ]
+
+   
 
     quota: Literal[
         "GENERAL", "TATKAL"
@@ -93,15 +94,13 @@ class TrainRouteCreate(BaseModel):
         min_length=2
     )
 class CoachCreate(BaseModel):
-
     coach_number: str = Field(
         min_length=2,
         max_length=6
     )
 
     travel_class: Literal[
-        "1A", "2A", "3A", "3E",
-        "SL", "CC", "2S"
+        "2A", "3A", "3E", "SL", "CC", "2S"
     ]
 
     capacity: Optional[int] = Field(
@@ -128,6 +127,4 @@ class FareRequest(BaseModel):
         "SL", "CC", "2S"
     ]
 
-    quota: Literal[
-        "GENERAL", "TATKAL"
-    ] = "GENERAL"
+    

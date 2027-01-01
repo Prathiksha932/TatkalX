@@ -83,7 +83,7 @@ def reserve_seat(
         source_code=data.source_code,
         destination_code=data.destination_code,
         travel_class=data.travel_class,
-        quota=data.quota
+        quota="TATKAL"
     )
 
     reservation_id = uuid4().hex
